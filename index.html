@@ -1,16 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5RT4RJXH"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hiranandani Krisala Township in Hinjewadi, Pune, Pimpri-Chinchwad</title>
+  <!-- Browser Tab Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='10' fill='%23FBF9F5'/%3E%3Crect x='17' y='12' width='35' height='36' fill='%235D5D5D'/%3E%3Cpath d='M18 27 C21 18, 27 14, 34 14 C41 14, 44 18.5, 44 26.5 L44 44.5 L48.5 44.5 L48.5 48 L33.5 48 L33.5 44.5 L37 44.5 L37 27 C37 21.5, 34.8 19, 30.5 19 C25.5 19, 21.5 23, 19.5 31 L18 27 Z' fill='%23FBF9F5'/%3E%3Cpath d='M4 5.5 L17.5 3.5 L17.5 44.5 L22.5 44.5 L22.5 48 L3.5 48 L3.5 44.5 L8.5 44.5 L8.5 9 L4 9 Z' fill='%23F5A623'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts & FontAwesome Icons -->
@@ -48,7 +43,6 @@
       0% { transform: scaleX(0); }
       100% { transform: scaleX(1); }
     }
-
 
     /* Custom scrollbar & animations */
     .no-scrollbar::-webkit-scrollbar {
@@ -188,94 +182,121 @@
   <div id="mobileOverlay" onclick="closeAllMobileDrawers()" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden transition-opacity"></div>
 
   <!-- ==================== SIDEBAR (DESKTOP & MOBILE TOGGLE DRAWER) ==================== -->
-  <aside id="sidebarDrawer" class="fixed top-0 right-[-320px] lg:right-0 w-[320px] h-screen bg-[#FBF9F5] border-l border-[#E8E2D5] z-50 flex flex-col shadow-2xl transition-all duration-300">
+  <aside id="sidebarDrawer" class="fixed top-0 right-[-320px] lg:right-0 w-[320px] h-[100dvh] bg-[#FBF9F5] border-l border-[#E8E2D5] z-50 flex flex-col shadow-2xl transition-all duration-300">
     <!-- Close Button (Mobile Only) -->
-    <div class="lg:hidden flex items-center justify-between bg-brand-dark text-white px-4 py-3">
+    <div class="lg:hidden flex items-center justify-between bg-brand-dark text-white px-4 py-2.5 shrink-0">
       <span class="font-bold text-sm">Enquiry &amp; Pre-Registration</span>
       <button onclick="toggleMobileSidebar()" class="text-white text-xl font-bold px-2 cursor-pointer">&times;</button>
     </div>
 
-    <!-- Sidebar Header -->
-    <div class="bg-brand-light py-3.5 px-4 text-center border-b border-[#e8dcc7]">
-      <h2 class="text-lg font-extrabold text-brand-dark">Get The Best Quote</h2>
-      <p class="text-xs text-gray-600 mt-0.5 font-medium">Register Here And Avail The Best Offers!!</p>
-    </div>
-
-    <!-- Form Container -->
-    <div class="p-5 pb-20 lg:pb-6 flex-1 overflow-y-auto flex flex-col justify-between bg-[#FBF9F5]">
-      <form id="preRegForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="handlePreRegisterSubmit(event)" class="space-y-3.5">
-        <input type="hidden" name="access_key" value="0f4204f3-875e-4fbf-ad92-2824cd9000cd">
-        <input type="hidden" name="subject" value="Pre-Registration Inquiry - Hiranandani Krisala">
-
-        <div>
-          <input type="text" name="name" placeholder="Name*" required class="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none transition" />
-        </div>
-        <div>
-          <input type="email" name="email" placeholder="Email Address*" required class="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none transition" />
+    <!-- Scrollable Sidebar Content -->
+    <div class="p-4 pb-20 lg:pb-5 flex-1 overflow-y-auto flex flex-col justify-between bg-[#FBF9F5] space-y-4">
+      
+      <div>
+        <!-- Project Header (Moved from Floating Info Card) -->
+        <div class="bg-brand-light p-3.5 rounded-xl border border-[#E8E2D5] mb-3.5 text-center">
+          <span class="inline-block bg-[#d9534f] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider mb-1.5 shadow-xs">
+            Booking Open: Limited Time Only
+          </span>
+          <h1 class="text-base font-black text-gray-900 leading-snug">
+            Hiranandani Krisala Township
+            <span class="block text-[11.5px] font-medium text-gray-600 mt-0.5">in Hinjewadi, Pune, Pimpri-Chinchwad</span>
+          </h1>
+          <p class="text-[11px] font-bold text-brand-dark mt-0.5">by Hiranandani Group</p>
         </div>
 
-        <!-- Mobile Number Row -->
-        <div class="flex items-center gap-1.5 w-full">
-          <select name="country_code" aria-label="Country Code" class="w-[78px] shrink-0 px-2 py-2.5 text-xs font-medium bg-brand-light border border-[#d8d0c0] rounded-md outline-none">
-            <option value="+91">🇮🇳 +91</option>
-            <option value="+1">🇺🇸 +1</option>
-            <option value="+44">🇬🇧 +44</option>
-            <option value="+971">🇦🇪 +971</option>
-          </select>
-          <input type="tel" id="mobileNumberInput" name="phone" placeholder="Mobile No*" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required class="min-w-0 flex-1 px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none transition" />
+        <!-- Pre-Registration Form -->
+        <form id="preRegForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="handlePreRegisterSubmit(event)" class="space-y-2.5">
+          <input type="hidden" name="access_key" value="0f4204f3-875e-4fbf-ad92-2824cd9000cd">
+          <input type="hidden" name="subject" value="Pre-Registration Inquiry - Hiranandani Krisala">
+
+          <div>
+            <input type="text" name="name" placeholder="Name*" required class="w-full px-3 py-2 text-xs sm:text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none transition" />
+          </div>
+          <div>
+            <input type="email" name="email" placeholder="Email Address*" required class="w-full px-3 py-2 text-xs sm:text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none transition" />
+          </div>
+
+          <!-- Mobile Number Row -->
+          <div class="flex items-center gap-1.5 w-full">
+            <select name="country_code" aria-label="Country Code" class="w-[74px] shrink-0 px-1.5 py-2 text-xs font-medium bg-brand-light border border-[#d8d0c0] rounded-md outline-none">
+              <option value="+91">🇮🇳 +91</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+971">🇦🇪 +971</option>
+            </select>
+            <input type="tel" id="mobileNumberInput" name="phone" placeholder="Mobile No*" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required class="min-w-0 flex-1 px-3 py-2 text-xs sm:text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none transition" />
+          </div>
+
+          <!-- Final Pre-Register Button -->
+          <button type="submit" id="submitBtn" class="w-full py-2.5 bg-gradient-to-r from-brand to-brand-dark text-white font-bold text-sm rounded-md shadow-lg cursor-pointer hover:opacity-95 transition">
+            Pre-Register Now
+          </button>
+        </form>
+
+        <!-- Project Highlights & Starting Price (Moved below Pre-Reg Form) -->
+        <div class="mt-3.5 space-y-2.5">
+          <!-- 3-Column Specs Grid -->
+          <div class="grid grid-cols-3 gap-1 bg-brand-light p-2 rounded-lg border border-[#E8E2D5] text-center">
+            <div>
+              <span class="block text-[9.5px] text-gray-600">Land Parcel</span>
+              <span class="block text-[11px] font-extrabold text-gray-900 mt-0.5">105 Acres</span>
+            </div>
+            <div class="border-x border-[#d8d0c0]">
+              <span class="block text-[9.5px] text-gray-600">Floors</span>
+              <span class="block text-[11px] font-extrabold text-gray-900 mt-0.5">B+G+27 Floors</span>
+            </div>
+            <div>
+              <span class="block text-[9.5px] text-gray-600">Possession</span>
+              <span class="block text-[11px] font-extrabold text-gray-900 mt-0.5">Feb 2030</span>
+            </div>
+          </div>
+
+          <!-- Dashed Highlight Box -->
+          <div class="bg-brand-light border-[1.5px] border-dashed border-brand rounded-lg py-2 px-2.5 text-[11px] font-bold text-brand-dark leading-relaxed text-center">
+            1st Racecourse Township In India<br>
+            1st TERI-Certified Indian Township<br>
+            Non-Refundable EOI of ₹2.7 Lakhs
+          </div>
+
+          <!-- Starting Price -->
+          <div class="text-center bg-brand-light/60 py-2 px-2 rounded-lg border border-[#E8E2D5]">
+            <span class="block text-[11.5px] text-gray-700">Luxurious <b>2, 3 &amp; 4 BHK</b> Starts At</span>
+            <span class="text-xl font-black text-brand-dark">₹ 82.99 Lacs <small class="text-[11px] font-medium text-gray-600">Onwards</small></span>
+          </div>
         </div>
-
-        <!-- Consent Checkboxes -->
-        <div class="space-y-2.5 pt-0.5">
-          <label class="flex items-start gap-2.5 text-[11px] text-gray-600 leading-snug cursor-pointer">
-            <input type="checkbox" name="contact_consent" value="Yes" checked required class="mt-0.5 w-3.5 h-3.5 shrink-0 accent-[#8b6528] rounded cursor-pointer" />
-            <span>
-              I agree to be contacted about Hiranandani Krisala Township via call, SMS, WhatsApp &amp; email
-              (<button type="button" onclick="openPrivacyModal()" class="underline text-gray-700 hover:text-brand-dark cursor-pointer">Privacy Policy</button>)
-            </span>
-          </label>
-
-          <label class="flex items-center gap-2.5 text-[11px] text-gray-600 leading-snug cursor-pointer">
-            <input type="checkbox" name="whatsapp_updates" value="Yes" checked class="w-3.5 h-3.5 shrink-0 accent-[#8b6528] rounded cursor-pointer" />
-            <span>Send me updates on WhatsApp</span>
-          </label>
-        </div>
-
-        <!-- Final Pre-Register Button -->
-        <button type="submit" id="submitBtn" class="w-full py-3 bg-gradient-to-r from-brand to-brand-dark text-white font-bold text-sm rounded-md shadow-lg cursor-pointer hover:opacity-95 transition">
-          Pre-Register Now
-        </button>
-      </form>
+      </div>
 
       <!-- Trust Badges / WhatsApp Quick Links -->
-      <div class="mt-4 pt-4 pb-4 border-t border-dashed border-[#d8d0c0] grid grid-cols-2 gap-3 text-center">
-        <a href="https://wa.me/918888825174?text=Hi,%20Please%20Arrange%20Instant%20Call%20Back." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-brand-light transition group no-underline">
-          <div class="w-10 h-10 rounded-full bg-brand-light text-brand group-hover:bg-brand group-hover:text-white flex items-center justify-center text-base shadow-sm transition">
+      <div class="pt-3 pb-3 border-t border-dashed border-[#d8d0c0] grid grid-cols-2 gap-2.5 text-center shrink-0">
+        <a href="https://wa.me/918308746992?text=Hi,%20Please%20Arrange%20Instant%20Call%20Back." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-1.5 rounded-lg hover:bg-brand-light transition group no-underline">
+          <div class="w-9 h-9 rounded-full bg-brand-light text-brand group-hover:bg-brand group-hover:text-white flex items-center justify-center text-sm shadow-sm transition">
             <i class="fa-solid fa-headset"></i>
           </div>
-          <span class="text-[11px] font-semibold text-gray-700 leading-tight">Instant Call Back</span>
+          <span class="text-[10.5px] font-semibold text-gray-700 leading-tight">Instant Call Back</span>
         </a>
-        <a href="https://wa.me/918888825174?text=Hi,%20I%20am%20Interested%20in%20Hiranandani's%20Project.%20Please%20Arrange%20Free%20Site%20Visit%20For%20Me." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-brand-light transition group no-underline">
-          <div class="w-10 h-10 rounded-full bg-brand-light text-brand group-hover:bg-brand group-hover:text-white flex items-center justify-center text-base shadow-sm transition">
+        <a href="https://wa.me/918308746992?text=Hi,%20I%20am%20Interested%20in%20Hiranandani's%20Project.%20Please%20Arrange%20Free%20Site%20Visit%20For%20Me." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-1.5 rounded-lg hover:bg-brand-light transition group no-underline">
+          <div class="w-9 h-9 rounded-full bg-brand-light text-brand group-hover:bg-brand group-hover:text-white flex items-center justify-center text-sm shadow-sm transition">
             <i class="fa-solid fa-car-side"></i>
           </div>
-          <span class="text-[11px] font-semibold text-gray-700 leading-tight">Book Free Site Visit</span>
+          <span class="text-[10.5px] font-semibold text-gray-700 leading-tight">Book Free Site Visit</span>
         </a>
       </div>
+
     </div>
   </aside>
 
   <!-- ==================== FLOATING ROUND WHATSAPP BUTTON (RIGHT) ==================== -->
-  <a id="whatsappFloat" href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Project%20Details." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="whatsapp-float fixed bottom-10 lg:bottom-6 right-5 lg:right-[340px] w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition duration-300 z-50 no-underline">
+  <a id="whatsappFloat" href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Details." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="whatsapp-float fixed bottom-10 lg:bottom-6 right-5 lg:right-[340px] w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition duration-300 z-50 no-underline">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
   <!-- ==================== FLOATING ROUND ENQUIRE BUTTON (BOTTOM-LEFT) ==================== -->
-  <a id="freeSiteVisitFloat" href="https://wa.me/918888825174?text=Hi,%20Please%20Arrange%20Free%20Site%20Visit%20For%20me." target="_blank" rel="noopener noreferrer" aria-label="Book Free Site Visit" class="fixed bottom-10 lg:bottom-6 left-5 w-14 h-14 bg-brand text-white rounded-full flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition duration-300 z-50 no-underline border-2 border-white/20" title="Book Free Site Visit">
+  <a id="freeSiteVisitFloat" href="https://wa.me/918308746992?text=Hi,%20Please%20Arrange%20Free%20Site%20Visit%20For%20me." target="_blank" rel="noopener noreferrer" aria-label="Book Free Site Visit" class="fixed bottom-10 lg:bottom-6 left-5 w-14 h-14 bg-brand text-white rounded-full flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition duration-300 z-50 no-underline border-2 border-white/20" title="Book Free Site Visit">
     <i class="fa-solid fa-car-side"></i>
   </a>
 
-<!-- ==================== MAIN PAGE CONTENT ==================== -->
+  <!-- ==================== MAIN PAGE CONTENT ==================== -->
   <main id="home" class="relative">
 
     <!-- Fixed Image Slider -->
@@ -300,68 +321,8 @@
       </div>
     </div>
 
-    <!-- HERO SPACER + FLOATING PROJECT INFO CARD -->
-    <section class="relative z-10 w-full md:h-[560px] pointer-events-none" aria-label="Hiranandani Krisala Township Hero Banner">
-      <div class="h-[290px] sm:h-[420px] md:hidden"></div>
-
-      <!-- Floating Info Card Overlay -->
-      <div class="pointer-events-auto relative md:absolute md:top-6 md:left-6 w-full md:w-[375px] bg-[#FBF9F5] opacity-100 rounded-none md:rounded-xl p-5 shadow-2xl z-20 border-t-4 border-brand border-x border-b border-[#E8E2D5]">
-        <span class="inline-block bg-[#d9534f] text-white text-[11px] font-bold px-2.5 py-1 rounded uppercase tracking-wider mb-2 shadow-sm">
-          Booking Open: Limited Time Only
-        </span>
-
-        <h1 class="text-xl font-black text-gray-900 leading-snug">
-          Hiranandani Krisala Township
-          <span class="block text-[13px] font-medium text-gray-600 mt-0.5">in Hinjewadi, Pune, Pimpri-Chinchwad</span>
-        </h1>
-        <p class="text-xs font-bold text-brand-dark mt-1">by Hiranandani Group</p>
-
-        <!-- Star Rating Row -->
-        <div class="flex items-center gap-2 my-2.5 text-xs font-semibold text-gray-700">
-          <div class="text-[#f4b400] flex items-center gap-0.5 text-sm">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star-half-stroke"></i>
-          </div>
-          <span><strong>4.8</strong> Stars • 124 Reviews</span>
-        </div>
-
-        <!-- 3-Column Specs Grid -->
-        <div class="grid grid-cols-3 gap-1.5 bg-brand-light p-2.5 rounded-lg border border-[#E8E2D5] mb-3 text-center">
-          <div>
-            <span class="block text-[10.5px] text-gray-600">Land Parcel</span>
-            <span class="block text-xs font-extrabold text-gray-900 mt-0.5">105 Acres</span>
-          </div>
-          <div class="border-x border-[#d8d0c0]">
-            <span class="block text-[10.5px] text-gray-600">Floors</span>
-            <span class="block text-xs font-extrabold text-gray-900 mt-0.5">B+G+27 Floors</span>
-          </div>
-          <div>
-            <span class="block text-[10.5px] text-gray-600">Possession</span>
-            <span class="block text-xs font-extrabold text-gray-900 mt-0.5">Feb 2030</span>
-          </div>
-        </div>
-
-        <!-- Dashed Highlight Box -->
-        <div class="bg-brand-light border-[1.5px] border-dashed border-brand rounded-lg py-2.5 px-3 text-xs font-bold text-brand-dark leading-relaxed text-center mb-3">
-          1st Racecourse Township In India<br>
-          1st TERI-Certified Indian Township<br>
-          Non-Refundable EOI of ₹2.7 Lakhs
-        </div>
-
-        <!-- Starting Price -->
-        <div class="text-center mb-3">
-          <span class="block text-[13px] text-gray-700">Luxurious <b>2, 3 &amp; 4 BHK</b> Starts At</span>
-          <span class="text-2xl font-black text-brand-dark">₹ 82.99 Lacs <small class="text-xs font-medium text-gray-600">Onwards</small></span>
-        </div>
-
-        <button onclick="openModal('Download Brochure', event)" class="w-full py-3 bg-gradient-to-r from-brand to-brand-dark text-white font-bold text-sm rounded-lg shadow-md hover:opacity-95 transition flex items-center justify-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-download"></i> Download Brochure
-        </button>
-      </div>
-    </section>
+    <!-- HERO SPACER (Allows fixed hero banner to show cleanly before overlapping content scrolls up) -->
+    <section class="relative z-10 w-full h-[290px] sm:h-[420px] md:h-[560px] pointer-events-none" aria-label="Hiranandani Krisala Township Hero Banner"></section>
 
     <!-- OVERLAPPING FOREGROUND CONTENT -->
     <div class="relative z-10 bg-[#FBF9F5] shadow-[0_-12px_30px_rgba(0,0,0,0.2)]">
@@ -419,7 +380,7 @@
                     <td class="py-3.5 px-4 text-gray-700">765 SqFt</td>
                     <td class="py-3.5 px-4 font-extrabold text-brand-dark">₹ 82.99 Lacs Onwards</td>
                     <td class="py-3.5 px-4 text-center">
-                      <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%202%20BHK%20Small%20765%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
+                      <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%202%20BHK%20Small%20765%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
                         Price Breakup
                       </a>
                     </td>
@@ -429,7 +390,7 @@
                     <td class="py-3.5 px-4 text-gray-700">819 SqFt</td>
                     <td class="py-3.5 px-4 font-extrabold text-brand-dark">₹ 93.99 Lacs Onwards</td>
                     <td class="py-3.5 px-4 text-center">
-                      <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%202%20BHK%20Large%20819%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
+                      <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%202%20BHK%20Large%20819%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
                         Price Breakup
                       </a>
                     </td>
@@ -439,7 +400,7 @@
                     <td class="py-3.5 px-4 text-gray-700">1025 SqFt</td>
                     <td class="py-3.5 px-4 font-extrabold text-brand-dark">₹ 1.12 Cr Onwards</td>
                     <td class="py-3.5 px-4 text-center">
-                      <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Small%201025%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
+                      <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Small%201025%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
                         Price Breakup
                       </a>
                     </td>
@@ -449,7 +410,7 @@
                     <td class="py-3.5 px-4 text-gray-700">1150 SqFt</td>
                     <td class="py-3.5 px-4 font-extrabold text-brand-dark">₹ 1.30 Cr Onwards</td>
                     <td class="py-3.5 px-4 text-center">
-                      <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Large%201150%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
+                      <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Large%201150%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
                         Price Breakup
                       </a>
                     </td>
@@ -459,7 +420,7 @@
                     <td class="py-3.5 px-4 text-gray-700">1330 SqFt</td>
                     <td class="py-3.5 px-4 font-extrabold text-brand-dark">₹ 1.55 Cr Onwards</td>
                     <td class="py-3.5 px-4 text-center">
-                      <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Ultra%20Premium%201330%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
+                      <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Ultra%20Premium%201330%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
                         Price Breakup
                       </a>
                     </td>
@@ -469,7 +430,7 @@
                     <td class="py-3.5 px-4 text-gray-700">1600 SqFt</td>
                     <td class="py-3.5 px-4 font-extrabold text-brand-dark">₹ 1.85 Cr Onwards</td>
                     <td class="py-3.5 px-4 text-center">
-                      <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%204%20BHK%20Ultra%20Premium%201600%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
+                      <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%204%20BHK%20Ultra%20Premium%201600%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded shadow-sm transition cursor-pointer whitespace-nowrap inline-flex items-center justify-center no-underline">
                         Price Breakup
                       </a>
                     </td>
@@ -488,7 +449,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="text-brand-dark font-extrabold text-sm">₹ 82.99 Lacs Onwards</span>
-                  <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%202%20BHK%20Small%20765%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
+                  <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%202%20BHK%20Small%20765%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
                     Price Breakup
                   </a>
                 </div>
@@ -502,7 +463,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="text-brand-dark font-extrabold text-sm">₹ 93.99 Lacs Onwards</span>
-                  <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%202%20BHK%20Large%20819%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
+                  <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%202%20BHK%20Large%20819%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
                     Price Breakup
                   </a>
                 </div>
@@ -516,7 +477,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="text-brand-dark font-extrabold text-sm">₹ 1.12 Cr Onwards</span>
-                  <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Small%201025%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
+                  <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Small%201025%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
                     Price Breakup
                   </a>
                 </div>
@@ -530,7 +491,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="text-brand-dark font-extrabold text-sm">₹ 1.30 Cr Onwards</span>
-                  <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Large%201150%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
+                  <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Large%201150%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
                     Price Breakup
                   </a>
                 </div>
@@ -544,7 +505,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="text-brand-dark font-extrabold text-sm">₹ 1.55 Cr Onwards</span>
-                  <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Ultra%20Premium%201330%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
+                  <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%203%20BHK%20Ultra%20Premium%201330%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
                     Price Breakup
                   </a>
                 </div>
@@ -558,7 +519,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="text-brand-dark font-extrabold text-sm">₹ 1.85 Cr Onwards</span>
-                  <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Price%20Breakup%20for%204%20BHK%20Ultra%20Premium%201600%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
+                  <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Price%20Breakup%20for%204%20BHK%20Ultra%20Premium%201600%20SqFt." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-brand text-white text-xs font-bold rounded shadow-sm no-underline">
                     Price Breakup
                   </a>
                 </div>
@@ -568,7 +529,7 @@
           </div>
 
           <!-- Right: Costing Sheet Preview Card -->
-          <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Complete%20Costing%20Details." target="_blank" rel="noopener noreferrer" class="block group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5] no-underline">
+          <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Complete%20Costing%20Details." target="_blank" rel="noopener noreferrer" class="block group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5] no-underline">
             <div class="relative h-56 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/costing.webp"
                    alt="Hiranandani Krisala Township Cost Sheet Preview"
@@ -596,7 +557,7 @@
 
         <!-- Master Plan Card -->
         <div class="max-w-md mx-auto mb-10">
-          <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Master%20Plan%20Layout." target="_blank" rel="noopener noreferrer" class="block group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer bg-[#FBF9F5] no-underline">
+          <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Master%20Plan%20Layout." target="_blank" rel="noopener noreferrer" class="block group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer bg-[#FBF9F5] no-underline">
             <div class="relative h-56 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/masterplan.webp"
                    alt="Hiranandani Krisala Township Master Plan Layout"
@@ -621,7 +582,7 @@
         <!-- 6 Floor Plan Cards Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Card 1 -->
-          <div onclick="window.open('https://wa.me/918888825174?text=Hi,%20Please%20Share%20Project%20Detail%20for%202%20BHK%20Small-765%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%202%20BHK%20Small-765%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_4hzkha3s.webp"
                    alt="2 BHK Small floor plan, 765 sq ft"
@@ -637,7 +598,7 @@
           </div>
 
           <!-- Card 2 -->
-          <div onclick="window.open('https://wa.me/918888825174?text=Hi,%20Please%20Share%20Project%20Detail%20for%202%20BHK%20large-819%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%202%20BHK%20large-819%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_yj5go9l6.webp"
                    alt="2 BHK Large floor plan, 819 sq ft"
@@ -653,7 +614,7 @@
           </div>
 
           <!-- Card 3 -->
-          <div onclick="window.open('https://wa.me/918888825174?text=Hi,%20Please%20Share%20Project%20Detail%20for%203%20BHK%20Small-1025%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%203%20BHK%20Small-1025%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_kes0543o.webp"
                    alt="3 BHK Small floor plan, 1025 sq ft"
@@ -669,7 +630,7 @@
           </div>
 
           <!-- Card 4 -->
-          <div onclick="window.open('https://wa.me/918888825174?text=Hi,%20Please%20Share%20Project%20Detail%20for%203%20BHK%20Large-1150%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%203%20BHK%20Large-1150%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_ef6zq0is.webp"
                    alt="3 BHK Large floor plan, 1150 sq ft"
@@ -685,7 +646,7 @@
           </div>
 
           <!-- Card 5 -->
-          <div onclick="window.open('https://wa.me/918888825174?text=Hi,%20Please%20Share%20Project%20Detail%20for%203%20BHK%20Ultra%20Premium-1330%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%203%20BHK%20Ultra%20Premium-1330%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_enillzl1.webp"
                    alt="3 BHK Ultra Premium floor plan, 1330 sq ft"
@@ -701,7 +662,7 @@
           </div>
 
           <!-- Card 6 -->
-          <div onclick="window.open('https://wa.me/918888825174?text=Hi,%20Please%20Share%20Project%20Detail%20for%204%20BHK%20Ultra%20Premium-1600%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%204%20BHK%20Ultra%20Premium-1600%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_jqnp3aot.webp"
                    alt="4 BHK Ultra Premium floor plan, 1600 sq ft"
@@ -885,7 +846,7 @@
           </div>
 
           <!-- Location Map Request Card -->
-          <a href="https://wa.me/918888825174?text=Hi,%20Please%20Share%20Exact%20Location%20Map%20and%20Directions." target="_blank" rel="noopener noreferrer" class="block group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer flex flex-col bg-[#FBF9F5] no-underline">
+          <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Exact%20Location%20Map%20and%20Directions." target="_blank" rel="noopener noreferrer" class="block group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer flex flex-col bg-[#FBF9F5] no-underline">
             <div class="relative flex-1 min-h-[240px] overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/deskban1.webp"
                   alt="Location Map Preview"
@@ -959,7 +920,7 @@
           Virtual Tour Request
         </h2>
 
-        <a href="https://wa.me/918888825174?text=Hi,%20Please%20Start%20Live%20360%C2%B0%20Virtual%20Site%20Visit." target="_blank" rel="noopener noreferrer" class="block group relative h-72 sm:h-80 rounded-xl overflow-hidden bg-black cursor-pointer shadow-md no-underline">
+        <a href="https://wa.me/918308746992?text=Hi,%20Please%20Start%20Live%20360%C2%B0%20Virtual%20Site%20Visit." target="_blank" rel="noopener noreferrer" class="block group relative h-72 sm:h-80 rounded-xl overflow-hidden bg-black cursor-pointer shadow-md no-underline">
           <img src="https://www.hinjewadipunetownship.com/assets/img/deskban2.webp"
                alt="Virtual Site Tour Hiranandani Krisala Township"
                class="w-full h-full object-cover opacity-65 group-hover:scale-105 transition duration-500"
@@ -999,7 +960,8 @@
               MahaRERA - <strong class="text-brand-dark tracking-wider">PR1260002500600</strong>
             </p>
             <p class="text-[11px] text-gray-500">
-              Available on <a href="https://maharerait.maharashtra.gov.in/public/project/view/58127" target="_blank" rel="noopener noreferrer" class="text-brand underline hover:text-brand-dark">maharera.mahaonline.gov.in</a>
+              According to the RERA Act 2016 of the Government of India, all projects of the Rohit Group Pune including the Rohit 108 Astera, are listed on the Maharashtra
+Government's RERA website under registered projects. <a href="https://maharerait.maharashtra.gov.in/public/project/view/58127" target="_blank" rel="noopener noreferrer" class="text-brand underline hover:text-brand-dark">maharera.mahaonline.gov.in</a>
             </p>
           </div>
           
@@ -1017,7 +979,7 @@
 
         <!-- General Disclaimer -->
         <p class="text-[11px] text-gray-500 leading-relaxed text-center">
-          Disclaimer: The content is for information purposes only and does not constitute an offer to avail of any service. Prices mentioned are subject to change without notice and properties mentioned are subject to availability. Images for representation purposes only.
+          Disclaimer: We are an authorised marketing partner for this project. Provided content is given by respective owners and this website and content is for information purpose only and it does not constitute any offer to avail for any services. Prices mentioned are subject to change without prior notice and properties mentioned are subject to availability. You can expect a call, SMS or emails on details registered with us.
         </p>
 
         <!-- Copyright, Privacy Policy & Developer Credit -->
@@ -1028,12 +990,12 @@
               Privacy Policy &amp; Terms
             </button>
           </p>
-          <p>
+          <!-- <p>
             Developed with ❤️ by
             <a href="https://jaidmulla.netlify.app" target="_blank" rel="noopener noreferrer" class="text-brand-gold font-semibold hover:underline transition">
               Jm
             </a>
-          </p>
+          </p> -->
         </div>
       </div>
     </footer>
@@ -1122,36 +1084,6 @@
     </div>
   </div>
 
-  <!-- ==================== THANK YOU POPUP MODAL ==================== -->
-  <div id="thankYouModal" onclick="if(event.target === this) closeThankYouModal()" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4 backdrop-blur-xs" role="dialog" aria-modal="true">
-    <div class="bg-[#FBF9F5] w-full max-w-md rounded-xl overflow-hidden shadow-2xl border border-[#E8E2D5] text-center p-6 sm:p-8 relative">
-      <button onclick="closeThankYouModal()" aria-label="Close Thank You Popup" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-700 flex items-center justify-center text-lg cursor-pointer">&times;</button>
-
-      <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
-        <i class="fa-solid fa-circle-check"></i>
-      </div>
-
-      <h3 class="text-2xl font-black text-gray-900">Thank You!</h3>
-      <p class="text-xs font-bold uppercase tracking-wider text-brand mt-1">Registration Confirmed</p>
-
-      <p class="text-sm text-gray-600 mt-3 leading-relaxed">
-        We have received your details for <strong>Hiranandani Krisala Township, Hinjewadi</strong>. Our property specialist will call you shortly with the brochure, floor plans, and best offers.
-      </p>
-
-      <div class="mt-6 space-y-2.5">
-        <a href="tel:+918888825174" class="w-full py-3 bg-gradient-to-r from-brand to-brand-dark hover:opacity-95 text-white font-bold text-sm rounded-lg shadow-md flex items-center justify-center gap-2 transition no-underline">
-          <i class="fa-solid fa-phone-volume"></i> Call Now
-        </a>
-        <a href="https://wa.me/918888825174?text=Hi,%20I%20just%20registered%20on%20your%20website.%20Please%20share%20the%20Brochure%20and%20Cost%20Sheet." target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-[#25D366] hover:opacity-95 text-white font-bold text-sm rounded-lg shadow-md flex items-center justify-center gap-2 transition no-underline">
-          <i class="fa-brands fa-whatsapp text-lg"></i> Get Instant Brochure on WhatsApp
-        </a>
-        <button onclick="closeThankYouModal()" class="w-full py-2.5 bg-brand-light hover:bg-[#e8dcc7] text-brand-dark font-bold text-xs rounded-lg transition cursor-pointer">
-          Back to Website
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== GALLERY LIGHTBOX MODAL ==================== -->
   <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 bg-black/85 z-50 hidden items-center justify-center p-4 cursor-zoom-out">
     <img id="lightboxImage" src="" alt="Enlarged Gallery Preview" class="max-w-[92vw] max-h-[85vh] rounded-lg shadow-2xl border-2 border-white/20" />
@@ -1159,7 +1091,6 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-
     // Intro Splash Screen Fade-Out
     window.addEventListener('load', () => {
       const loader = document.getElementById('introLoader');
@@ -1167,11 +1098,9 @@
         setTimeout(() => {
           loader.classList.add('opacity-0', 'pointer-events-none');
           setTimeout(() => loader.remove(), 700);
-        }, 1200); // Logo stays visible for 1.2s, then fades into the site
+        }, 1200);
       }
     });
-
-
 
     // 1. Hero Banner Carousel
     let currentHeroSlide = 0;
@@ -1247,19 +1176,6 @@
       modal.classList.remove('flex');
     }
 
-    // Thank You Modal Controls
-    function openThankYouModal() {
-      const modal = document.getElementById('thankYouModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeThankYouModal() {
-      const modal = document.getElementById('thankYouModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
     // 5. Gallery Lightbox
     function openLightbox(src) {
       const img = document.getElementById('lightboxImage');
@@ -1275,7 +1191,7 @@
       modal.classList.remove('flex');
     }
 
-    // 6. Direct Form Submission (Sidebar & Modal)
+    // 6. Direct Form Submission -> Redirects to standalone thankyou.html
     function handlePreRegisterSubmit(e) {
       e.preventDefault();
       submitFormToBackend(e.target);
@@ -1296,6 +1212,9 @@
 
       const formData = new FormData(form);
       const object = Object.fromEntries(formData);
+      if (!object.access_key) {
+        object.access_key = "0f4204f3-875e-4fbf-ad92-2824cd9000cd";
+      }
       const json = JSON.stringify(object);
 
       try {
@@ -1312,9 +1231,7 @@
 
         if (response.status === 200 && data.success) {
           form.reset();
-          closeModal();
-          closeAllMobileDrawers();
-          openThankYouModal();
+          window.location.href = "thankyou.html";
         } else {
           console.error("Web3Forms Error:", data);
           alert(data.message || "Submission failed. Please check your Web3Forms Access Key.");
@@ -1451,7 +1368,6 @@
       if (e.key === 'Escape') {
         closeModal();
         closePrivacyModal();
-        closeThankYouModal();
         closeLightbox();
         closeAllMobileDrawers();
       }
@@ -1459,10 +1375,3 @@
   </script>
 </body>
 </html>
-
-
-
-<!-- 
-1. Every Forms filled on website can be shared on email 'bigblockinfraworld.in' from 'Web3Forms'.
-2. 0f4204f3-875e-4fbf-ad92-2824cd9000cd - Access Key
--->
