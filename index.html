@@ -275,12 +275,12 @@
           </div>
           <span class="text-[10.5px] font-semibold text-gray-700 leading-tight">Instant Call Back</span>
         </a>
-        <a href="https://wa.me/918308746992?text=Hi,%20I%20am%20Interested%20in%20Hiranandani's%20Project.%20Please%20Arrange%20Free%20Site%20Visit%20For%20Me." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-1.5 rounded-lg hover:bg-brand-light transition group no-underline">
+        <button type="button" onclick="openSiteVisitModal(event)" class="flex flex-col items-center gap-1 p-1.5 rounded-lg hover:bg-brand-light transition group cursor-pointer">
           <div class="w-9 h-9 rounded-full bg-brand-light text-brand group-hover:bg-brand group-hover:text-white flex items-center justify-center text-sm shadow-sm transition">
             <i class="fa-solid fa-car-side"></i>
           </div>
           <span class="text-[10.5px] font-semibold text-gray-700 leading-tight">Book Free Site Visit</span>
-        </a>
+        </button>
       </div>
 
     </div>
@@ -292,9 +292,9 @@
   </a>
 
   <!-- ==================== FLOATING ROUND ENQUIRE BUTTON (BOTTOM-LEFT) ==================== -->
-  <a id="freeSiteVisitFloat" href="https://wa.me/918308746992?text=Hi,%20Please%20Arrange%20Free%20Site%20Visit%20For%20me." target="_blank" rel="noopener noreferrer" aria-label="Book Free Site Visit" class="fixed bottom-10 lg:bottom-6 left-5 w-14 h-14 bg-brand text-white rounded-full flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition duration-300 z-50 no-underline border-2 border-white/20" title="Book Free Site Visit">
+  <button type="button" id="freeSiteVisitFloat" onclick="openSiteVisitModal(event)" aria-label="Book Free Site Visit" class="fixed bottom-10 lg:bottom-6 left-5 w-14 h-14 bg-brand text-white rounded-full flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition duration-300 z-50 border-2 border-white/20 cursor-pointer" title="Book Free Site Visit">
     <i class="fa-solid fa-car-side"></i>
-  </a>
+  </button>
 
   <!-- ==================== MAIN PAGE CONTENT ==================== -->
   <main id="home" class="relative">
@@ -529,7 +529,7 @@
           </div>
 
           <!-- Right: Costing Sheet Preview Card -->
-          <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Complete%20Costing%20Details." target="_blank" rel="noopener noreferrer" class="block group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5] no-underline">
+          <div onclick="openModal('Download Costing Details', event)" class="block group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-56 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/costing.webp"
                    alt="Hiranandani Krisala Township Cost Sheet Preview"
@@ -544,7 +544,7 @@
             <div class="bg-brand-dark text-white text-center py-3 font-bold text-sm">
               Download Costing Details
             </div>
-          </a>
+          </div>
         </div>
       </section>
 
@@ -556,20 +556,18 @@
         </h2>
 
         <!-- Master Plan Card -->
-        <div class="max-w-md mx-auto mb-10">
-          <a href="https://wa.me/918308746992?text=Hi,%20Please%20Share%20Master%20Plan%20Layout." target="_blank" rel="noopener noreferrer" class="block group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer bg-[#FBF9F5] no-underline">
-            <div class="relative h-56 overflow-hidden bg-brand-light">
-              <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/masterplan.webp"
-                   alt="Hiranandani Krisala Township Master Plan Layout"
-                   class="w-full h-full object-cover blur-[1.5px] group-hover:scale-105 transition duration-300"
-                   onerror="this.src='https://placehold.co/700x450/f9f4eb/684917?text=105+Acres+Master+Plan+Layout'" />
-              <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-2 rounded-full text-xs font-extrabold shadow-lg">
-                  Download PDF
-                </span>
-              </div>
+        <div onclick="openModal('Download Masterplan', event)" class="max-w-md mx-auto mb-10 group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div class="relative h-56 overflow-hidden bg-brand-light">
+            <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/masterplan.webp"
+                 alt="Hiranandani Krisala Township Master Plan Layout"
+                 class="w-full h-full object-cover blur-[1.5px] group-hover:scale-105 transition duration-300"
+                 onerror="this.src='https://placehold.co/700x450/f9f4eb/684917?text=105+Acres+Master+Plan+Layout'" />
+            <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+              <span class="bg-[#FBF9F5] text-brand-dark px-4 py-2 rounded-full text-xs font-extrabold shadow-lg group-hover:scale-105 transition">
+                Download PDF
+              </span>
             </div>
-          </a>
+          </div>
           <div class="bg-brand-dark text-white text-center py-3 font-bold text-sm">
             Download Masterplan
           </div>
@@ -582,14 +580,14 @@
         <!-- 6 Floor Plan Cards Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Card 1 -->
-          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%202%20BHK%20Small-765%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="openModal('Download 2 BHK Small (765 SqFt) Floor Plan', event)" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_4hzkha3s.webp"
                    alt="2 BHK Small floor plan, 765 sq ft"
                    class="w-full h-full object-cover blur-[2px] group-hover:scale-105 transition duration-300"
                    onerror="this.src='https://placehold.co/600x420/f9f4eb/684917?text=2+BHK+Small+-+765+SqFt+Plan'" />
               <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow">Download PDF</span>
+                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow group-hover:scale-105 transition">Download PDF</span>
               </div>
             </div>
             <div class="bg-brand-dark text-white text-center py-3 font-bold text-sm flex items-center justify-center gap-2">
@@ -598,14 +596,14 @@
           </div>
 
           <!-- Card 2 -->
-          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%202%20BHK%20large-819%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="openModal('Download 2 BHK Large (819 SqFt) Floor Plan', event)" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_yj5go9l6.webp"
                    alt="2 BHK Large floor plan, 819 sq ft"
                    class="w-full h-full object-cover blur-[2px] group-hover:scale-105 transition duration-300"
                    onerror="this.src='https://placehold.co/600x420/f9f4eb/684917?text=2+BHK+Large+-+819+SqFt+Plan'" />
               <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow">Download PDF</span>
+                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow group-hover:scale-105 transition">Download PDF</span>
               </div>
             </div>
             <div class="bg-brand-dark text-white text-center py-3 font-bold text-sm flex items-center justify-center gap-2">
@@ -614,14 +612,14 @@
           </div>
 
           <!-- Card 3 -->
-          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%203%20BHK%20Small-1025%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="openModal('Download 3 BHK Small (1025 SqFt) Floor Plan', event)" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_kes0543o.webp"
                    alt="3 BHK Small floor plan, 1025 sq ft"
                    class="w-full h-full object-cover blur-[2px] group-hover:scale-105 transition duration-300"
                    onerror="this.src='https://placehold.co/600x420/f9f4eb/684917?text=3+BHK+Small+-+1025+SqFt+Plan'" />
               <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow">Download PDF</span>
+                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow group-hover:scale-105 transition">Download PDF</span>
               </div>
             </div>
             <div class="bg-brand-dark text-white text-center py-3 font-bold text-sm flex items-center justify-center gap-2">
@@ -630,14 +628,14 @@
           </div>
 
           <!-- Card 4 -->
-          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%203%20BHK%20Large-1150%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="openModal('Download 3 BHK Large (1150 SqFt) Floor Plan', event)" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_ef6zq0is.webp"
                    alt="3 BHK Large floor plan, 1150 sq ft"
                    class="w-full h-full object-cover blur-[2px] group-hover:scale-105 transition duration-300"
                    onerror="this.src='https://placehold.co/600x420/f9f4eb/684917?text=3+BHK+Large+-+1150+SqFt+Plan'" />
               <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow">Download PDF</span>
+                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow group-hover:scale-105 transition">Download PDF</span>
               </div>
             </div>
             <div class="bg-brand-dark text-white text-center py-3 font-bold text-sm flex items-center justify-center gap-2">
@@ -646,14 +644,14 @@
           </div>
 
           <!-- Card 5 -->
-          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%203%20BHK%20Ultra%20Premium-1330%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="openModal('Download 3 BHK Ultra Premium (1330 SqFt) Floor Plan', event)" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_enillzl1.webp"
                    alt="3 BHK Ultra Premium floor plan, 1330 sq ft"
                    class="w-full h-full object-cover blur-[2px] group-hover:scale-105 transition duration-300"
                    onerror="this.src='https://placehold.co/600x420/f9f4eb/684917?text=3+BHK+Ultra+Premium+-+1330+SqFt.'" />
               <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow">Download PDF</span>
+                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow group-hover:scale-105 transition">Download PDF</span>
               </div>
             </div>
             <div class="bg-brand-dark text-white text-center py-3 font-bold text-sm flex items-center justify-center gap-2">
@@ -662,14 +660,14 @@
           </div>
 
           <!-- Card 6 -->
-          <div onclick="window.open('https://wa.me/918308746992?text=Hi,%20Please%20Share%20Project%20Detail%20for%204%20BHK%20Ultra%20Premium-1600%20SqFt.', '_blank')" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
+          <div onclick="openModal('Download 4 BHK Ultra Premium (1600 SqFt) Floor Plan', event)" class="group border border-[#E8E2D5] rounded-lg overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition cursor-pointer bg-[#FBF9F5]">
             <div class="relative h-52 overflow-hidden bg-brand-light">
               <img src="https://www.hinjewadipunetownship.com/assets/img/floorplan/floorplan_jqnp3aot.webp"
                    alt="4 BHK Ultra Premium floor plan, 1600 sq ft"
                    class="w-full h-full object-cover blur-[2px] group-hover:scale-105 transition duration-300"
                    onerror="this.src='https://placehold.co/600x420/f9f4eb/684917?text=4+BHK+Ultra+Premium+-+1600+SqFt'" />
               <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow">Download PDF</span>
+                <span class="bg-[#FBF9F5] text-brand-dark px-4 py-1.5 rounded-full text-xs font-extrabold shadow group-hover:scale-105 transition">Download PDF</span>
               </div>
             </div>
             <div class="bg-brand-dark text-white text-center py-3 font-bold text-sm flex items-center justify-center gap-2">
@@ -983,20 +981,14 @@ Government's RERA website under registered projects. <a href="https://maharerait
         </p>
 
         <!-- Copyright, Privacy Policy & Developer Credit -->
-        <div class="copyright-notice pt-4 border-t border-white/10 text-[11.5px] text-[#888] text-center space-y-1.5">
-          <p>
-            &copy; 2026 Hiranandani Krisala Township. All Rights Reserved. |
-            <button onclick="openPrivacyModal()" class="text-gray-300 hover:text-brand-gold underline transition cursor-pointer">
-              Privacy Policy &amp; Terms
-            </button>
-          </p>
-          <!-- <p>
-            Developed with ❤️ by
-            <a href="https://jaidmulla.netlify.app" target="_blank" rel="noopener noreferrer" class="text-brand-gold font-semibold hover:underline transition">
-              Jm
-            </a>
-          </p> -->
-        </div>
+     <div class="copyright-notice pt-4 border-t border-white/10 text-[11.5px] text-[#888] text-center space-y-1.5">
+       <p>
+         &copy; 2026 Hiranandani Krisala Township. All Rights Reserved. |
+         <a href="privacy-policy.html" class="text-gray-300 hover:text-brand-gold underline transition">
+           Privacy Policy &amp; Terms
+         </a>
+       </p>
+     </div>
       </div>
     </footer>
 
@@ -1012,7 +1004,7 @@ Government's RERA website under registered projects. <a href="https://maharerait
 
       <div class="bg-gradient-to-r from-brand to-brand-dark text-white p-5 text-center">
         <h3 id="modalTitle" class="text-lg font-extrabold">Download Brochure</h3>
-        <p class="text-xs text-white/90 mt-0.5">Hiranandani Krisala Township, Hinjewadi, Pune</p>
+        <p class="text-xs text-white/90 mt-0.5">Hiranandani Krisala Township, Hinjewadi,Pune</p>
       </div>
 
       <div class="p-6 bg-[#FBF9F5]">
@@ -1040,6 +1032,81 @@ Government's RERA website under registered projects. <a href="https://maharerait
           </label>
           <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand to-brand-dark text-white font-bold text-sm rounded-md shadow-md hover:opacity-95 transition cursor-pointer">
             Submit &amp; Proceed
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FREE SITE VISIT MODAL ==================== -->
+  <div id="siteVisitModal" onclick="if(event.target === this) closeSiteVisitModal()" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="bg-[#FBF9F5] w-full max-w-md rounded-xl overflow-hidden shadow-2xl relative animate-[fadeIn_0.2s_ease] border border-[#E8E2D5]">
+      <button type="button" onclick="closeSiteVisitModal()" aria-label="Close Modal" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-lg cursor-pointer">
+        &times;
+      </button>
+
+      <div class="bg-gradient-to-r from-brand to-brand-dark text-white p-5 text-center">
+        <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/15 mb-1.5 text-lg">
+          <i class="fa-solid fa-car-side"></i>
+        </div>
+        <h3 class="text-lg font-extrabold">Book Free Site Visit</h3>
+        <p class="text-xs text-white/90 mt-0.5">Complimentary Pick-up &amp; Drop Service • Hinjewadi, Pune</p>
+      </div>
+
+      <div class="p-5 sm:p-6 bg-[#FBF9F5] max-h-[82vh] overflow-y-auto">
+        <form onsubmit="handleFormSubmit(event, 'Book Free Site Visit')" class="space-y-3">
+          <input type="hidden" name="access_key" value="0f4204f3-875e-4fbf-ad92-2824cd9000cd" />
+          <input type="hidden" name="subject" value="Free Site Visit Booking - Hiranandani Krisala" />
+
+          <!-- Pickup Location -->
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Pickup Location*</label>
+            <div class="relative">
+              <i class="fa-solid fa-location-dot text-brand text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" name="pickup_location" placeholder="Enter Area / Landmark in Pune*" required class="w-full pl-9 pr-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none" />
+            </div>
+          </div>
+
+          <!-- Preferred Date & Time -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Preferred Date*</label>
+              <input type="date" id="siteVisitDate" name="visit_date" required class="w-full px-3 py-2 text-xs sm:text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Preferred Time*</label>
+              <input type="time" name="visit_time" required class="w-full px-3 py-2 text-xs sm:text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none" />
+            </div>
+          </div>
+
+          <!-- Mobile Number -->
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Mobile Number*</label>
+            <div class="flex gap-1.5">
+              <select name="country_code" aria-label="Country Code" class="w-[82px] px-2 py-2.5 text-xs font-medium bg-brand-light border border-[#d8d0c0] rounded-md outline-none">
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+971">🇦🇪 +971</option>
+              </select>
+              <input type="tel" name="phone" placeholder="10-Digit Mobile No*" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required class="flex-1 px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none" />
+            </div>
+          </div>
+
+          <!-- Mail ID -->
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Mail ID*</label>
+            <input type="email" name="email" placeholder="Enter Email Address*" required class="w-full px-3.5 py-2.5 text-sm bg-[#FBF9F5] border border-[#d8d0c0] rounded-md focus:border-brand outline-none" />
+          </div>
+
+          <!-- Consent -->
+          <label class="flex items-start gap-2 text-[11px] text-gray-600 leading-snug cursor-pointer pt-0.5">
+            <input type="checkbox" checked required class="mt-0.5 accent-brand-dark rounded" />
+            <span>I authorize Hiranandani Krisala Township representatives to Call, SMS, Email or WhatsApp me to confirm my cab pickup &amp; site visit.</span>
+          </label>
+
+          <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand to-brand-dark text-white font-bold text-sm rounded-md shadow-md hover:opacity-95 transition cursor-pointer">
+            Confirm Free Site Visit
           </button>
         </form>
       </div>
@@ -1168,18 +1235,28 @@ Government's RERA website under registered projects. <a href="https://maharerait
       modal.classList.remove('flex');
     }
 
-    // Privacy Policy Modal Controls
-    function openPrivacyModal() {
-      const modal = document.getElementById('privacyModal');
+    // Free Site Visit Modal Controls
+    function openSiteVisitModal(event) {
+      if (event) event.preventDefault();
+      closeAllMobileDrawers();
+
+      // Prevent picking past dates
+      const dateInput = document.getElementById('siteVisitDate');
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().split('T')[0];
+      }
+
+      const modal = document.getElementById('siteVisitModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function closePrivacyModal() {
-      const modal = document.getElementById('privacyModal');
+    function closeSiteVisitModal() {
+      const modal = document.getElementById('siteVisitModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+
 
     // 5. Gallery Lightbox
     function openLightbox(src) {
@@ -1372,7 +1449,7 @@ Government's RERA website under registered projects. <a href="https://maharerait
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeModal();
-        closePrivacyModal();
+        closeSiteVisitModal();
         closeLightbox();
         closeAllMobileDrawers();
       }
