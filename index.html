@@ -960,7 +960,7 @@
               MahaRERA - <strong class="text-brand-dark tracking-wider">PR1260002500600</strong>
             </p>
             <p class="text-[11px] text-gray-500">
-              According to the RERA Act 2016 of the Government of India, all projects of the Rohit Group Pune including the Rohit 108 Astera, are listed on the Maharashtra
+              According to the RERA Act 2016 of the Government of India, all projects of the Hiranandani Krisala Township, are listed on the Maharashtra
 Government's RERA website under registered projects. <a href="https://maharerait.maharashtra.gov.in/public/project/view/58127" target="_blank" rel="noopener noreferrer" class="text-brand underline hover:text-brand-dark">maharera.mahaonline.gov.in</a>
             </p>
           </div>
@@ -1091,14 +1091,19 @@ Government's RERA website under registered projects. <a href="https://maharerait
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // Intro Splash Screen Fade-Out
+    // Intro Splash Screen Fade-Out + Auto-Open Enquiry Popup
     window.addEventListener('load', () => {
       const loader = document.getElementById('introLoader');
       if (loader) {
         setTimeout(() => {
           loader.classList.add('opacity-0', 'pointer-events-none');
-          setTimeout(() => loader.remove(), 700);
+          setTimeout(() => {
+            loader.remove();
+            openModal('Enquire Now'); // Opens the popup right after the intro loader finishes
+          }, 700);
         }, 1200);
+      } else {
+        openModal('Enquire Now');
       }
     });
 
