@@ -145,8 +145,8 @@
 
     .reveal-from-left {
       opacity: 0;
-      transform: translateX(-24px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
     @media (min-width: 768px) {
@@ -159,8 +159,8 @@
 
     .reveal-from-right {
       opacity: 0;
-      transform: translateX(24px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
     @media (min-width: 768px) {
@@ -173,8 +173,8 @@
 
     .reveal-scale {
       opacity: 0;
-      transform: scale(0.95) translateY(16px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.94) translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
     .reveal-scale.is-visible {
@@ -182,14 +182,32 @@
       transform: scale(1) translateY(0);
     }
 
-    /* Luxury Card Hover Elevation */
+    /* Luxury Card Hover & Mobile Touch Elevation */
     .lux-card {
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
     }
-    .lux-card:hover {
+    .lux-card:hover,
+    .lux-card:active {
       transform: translateY(-4px);
       box-shadow: 0 18px 36px -12px rgba(104, 73, 23, 0.16);
       border-color: rgba(197, 155, 39, 0.55);
+    }
+
+    /* Mobile Drawer Staggered Item Entrance */
+    @media (max-width: 1023px) {
+      #navLinks li {
+        opacity: 0;
+        transform: translateX(-16px);
+        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #navLinks.left-0 li:nth-child(1) { transition-delay: 40ms; opacity: 1; transform: translateX(0); }
+      #navLinks.left-0 li:nth-child(2) { transition-delay: 75ms; opacity: 1; transform: translateX(0); }
+      #navLinks.left-0 li:nth-child(3) { transition-delay: 110ms; opacity: 1; transform: translateX(0); }
+      #navLinks.left-0 li:nth-child(4) { transition-delay: 145ms; opacity: 1; transform: translateX(0); }
+      #navLinks.left-0 li:nth-child(5) { transition-delay: 180ms; opacity: 1; transform: translateX(0); }
+      #navLinks.left-0 li:nth-child(6) { transition-delay: 215ms; opacity: 1; transform: translateX(0); }
+      #navLinks.left-0 li:nth-child(7) { transition-delay: 250ms; opacity: 1; transform: translateX(0); }
+      #navLinks.left-0 li:nth-child(8) { transition-delay: 285ms; opacity: 1; transform: translateX(0); }
     }
   </style>
 </head>
@@ -554,7 +572,7 @@
             <!-- Mobile Stacked Card View -->
             <div class="md:hidden space-y-3">
               <!-- Item 1 -->
-              <div class="lux-card reveal-up bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs">
+              <div class="lux-card reveal-scale bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs">
                 <div class="flex justify-between items-center mb-1.5">
                   <span class="font-bold text-gray-900 text-sm">2 BHK Small</span>
                   <span class="text-xs text-gray-600 bg-brand-light px-2 py-0.5 rounded font-medium">765 SqFt</span>
@@ -568,7 +586,7 @@
               </div>
 
               <!-- Item 2 -->
-              <div class="lux-card reveal-up bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs">
+              <div class="lux-card reveal-scale bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs" style="transition-delay: 60ms;">
                 <div class="flex justify-between items-center mb-1.5">
                   <span class="font-bold text-gray-900 text-sm">2 BHK Large</span>
                   <span class="text-xs text-gray-600 bg-brand-light px-2 py-0.5 rounded font-medium">819 SqFt</span>
@@ -582,7 +600,7 @@
               </div>
 
               <!-- Item 3 -->
-              <div class="lux-card reveal-up bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs">
+              <div class="lux-card reveal-scale bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs" style="transition-delay: 120ms;">
                 <div class="flex justify-between items-center mb-1.5">
                   <span class="font-bold text-gray-900 text-sm">3 BHK Small</span>
                   <span class="text-xs text-gray-600 bg-brand-light px-2 py-0.5 rounded font-medium">1025 SqFt</span>
@@ -596,7 +614,7 @@
               </div>
 
               <!-- Item 4 -->
-              <div class="lux-card reveal-up bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs">
+              <div class="lux-card reveal-scale bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs">
                 <div class="flex justify-between items-center mb-1.5">
                   <span class="font-bold text-gray-900 text-sm">3 BHK Large</span>
                   <span class="text-xs text-gray-600 bg-brand-light px-2 py-0.5 rounded font-medium">1150 SqFt</span>
@@ -610,7 +628,7 @@
               </div>
 
               <!-- Item 5 -->
-              <div class="lux-card reveal-up bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs">
+              <div class="lux-card reveal-scale bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs" style="transition-delay: 60ms;">
                 <div class="flex justify-between items-center mb-1.5">
                   <span class="font-bold text-gray-900 text-sm">3 BHK Ultra Premium</span>
                   <span class="text-xs text-gray-600 bg-brand-light px-2 py-0.5 rounded font-medium">1330 SqFt</span>
@@ -624,7 +642,7 @@
               </div>
 
               <!-- Item 6 -->
-              <div class="lux-card reveal-up bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs">
+              <div class="lux-card reveal-scale bg-[#FBF9F5] border border-[#E8E2D5] rounded-lg p-3.5 shadow-xs" style="transition-delay: 120ms;">
                 <div class="flex justify-between items-center mb-1.5">
                   <span class="font-bold text-gray-900 text-sm">4 BHK Ultra Premium</span>
                   <span class="text-xs text-gray-600 bg-brand-light px-2 py-0.5 rounded font-medium">1600 SqFt</span>
@@ -809,7 +827,7 @@
         <!-- Horizontal Carousel -->
         <div id="amenitiesTrack" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2">
           <!-- Column 1 -->
-          <div class="min-w-[250px] flex flex-col gap-4">
+          <div class="min-w-[250px] flex flex-col gap-4 reveal-scale">
             <div class="lux-card relative h-44 rounded-lg overflow-hidden border border-gray-200 group">
               <img src="https://www.hinjewadipunetownship.com/assets/img/amenities/amenity_pk5dvery.webp" alt="Swimming Pool" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onerror="this.src='https://placehold.co/500x350/1d4ed8/ffffff?text=Swimming+Pool'" />
               <p class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white text-center text-xs font-bold py-3 px-2">Swimming Pool</p>
@@ -820,7 +838,7 @@
             </div>
           </div>
           <!-- Column 2 -->
-          <div class="min-w-[250px] flex flex-col gap-4">
+          <div class="min-w-[250px] flex flex-col gap-4 reveal-scale" style="transition-delay: 70ms;">
             <div class="lux-card relative h-44 rounded-lg overflow-hidden border border-gray-200 group">
               <img src="https://www.hinjewadipunetownship.com/assets/img/amenities/amenity_w3qcjhr8.webp" alt="Children's Play Areas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onerror="this.src='https://placehold.co/500x350/8b6528/ffffff?text=Children+Play+Areas'" />
               <p class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white text-center text-xs font-bold py-3 px-2">Children's Play Areas</p>
@@ -831,7 +849,7 @@
             </div>
           </div>
           <!-- Column 3 -->
-          <div class="min-w-[250px] flex flex-col gap-4">
+          <div class="min-w-[250px] flex flex-col gap-4 reveal-scale" style="transition-delay: 140ms;">
             <div class="lux-card relative h-44 rounded-lg overflow-hidden border border-gray-200 group">
               <img src="https://www.hinjewadipunetownship.com/assets/img/amenities/amenity_tuasu2ax.webp" alt="Resort with Race Course & Polo Club" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onerror="this.src='https://placehold.co/500x350/684917/ffffff?text=Race+Course+%26+Polo+Club'" />
               <p class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white text-center text-xs font-bold py-3 px-2">Resort with Race Course &amp; Polo Club</p>
@@ -1270,7 +1288,7 @@ Government's RERA website under registered projects. <a href="https://maharerait
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // Luxury Toast Helper (replaces alert())
+    // Luxury Toast Notification Helper
     function showLuxToast(message) {
       const toast = document.getElementById('luxToast');
       const textEl = document.getElementById('luxToastText');
@@ -1278,11 +1296,10 @@ Government's RERA website under registered projects. <a href="https://maharerait
       textEl.textContent = message;
       toast.classList.remove('hidden');
       toast.classList.add('flex');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
+      setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 4000);
+      }, 4200);
     }
 
     // Intro Splash Screen Fade-Out + Auto-Open Enquiry Popup
@@ -1301,7 +1318,7 @@ Government's RERA website under registered projects. <a href="https://maharerait
       }
     });
 
-    // 1. Hero Banner Carousel
+    // 1. Hero Banner Carousel + Touch Swipe Support for Mobile
     let currentHeroSlide = 0;
     const heroSlides = document.querySelectorAll('.hero-slide');
     const heroDots = document.querySelectorAll('.hero-dot');
@@ -1321,6 +1338,19 @@ Government's RERA website under registered projects. <a href="https://maharerait
     setInterval(() => {
       setHeroSlide(currentHeroSlide + 1);
     }, 4500);
+
+    const heroContainer = document.querySelector('#home > div.fixed');
+    if (heroContainer) {
+      let touchStartX = 0;
+      heroContainer.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      heroContainer.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        if (touchEndX - touchStartX > 40) setHeroSlide(currentHeroSlide - 1);
+        if (touchStartX - touchEndX > 40) setHeroSlide(currentHeroSlide + 1);
+      }, { passive: true });
+    }
 
     // 2. Read More / Read Less Toggle in Overview
     function toggleOverview() {
@@ -1594,7 +1624,7 @@ Government's RERA website under registered projects. <a href="https://maharerait
       setActiveNav(currentSection);
     }, { passive: true });
 
-    // 10. Bi-Directional Luxurious Scroll Reveal Observer
+    // 10. Bi-Directional Luxurious Scroll Reveal Observer (Works seamlessly on Mobile & Desktop)
     const revealElements = document.querySelectorAll('.reveal-up, .reveal-from-left, .reveal-from-right, .reveal-scale');
     if ('IntersectionObserver' in window) {
       const revealObserver = new IntersectionObserver((entries) => {
@@ -1605,7 +1635,7 @@ Government's RERA website under registered projects. <a href="https://maharerait
             entry.target.classList.remove('is-visible');
           }
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
 
       revealElements.forEach((el) => revealObserver.observe(el));
     } else {
